@@ -1,0 +1,355 @@
+:root {
+  color: #f8fafc;
+  background: #020617;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+label.file-button {
+  border: 0;
+  font: inherit;
+}
+
+button:not(:disabled),
+label.file-button:not(.disabled) {
+  cursor: pointer;
+}
+
+button:disabled,
+label.file-button.disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 1rem;
+  background:
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.18), transparent 28rem),
+    radial-gradient(circle at top right, rgba(168, 85, 247, 0.12), transparent 24rem),
+    #020617;
+}
+
+.layout-grid {
+  display: grid;
+  gap: 1rem;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.main-stack,
+.panel-stack,
+.log-stack,
+.stats-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.hero-header {
+  padding: 0.5rem 0;
+  text-align: center;
+}
+
+.hero-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.05;
+}
+
+.hero-header p,
+.panel p,
+.action-button p,
+.shop-card p {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.panel {
+  padding: 1.25rem;
+  border: 1px solid #1e293b;
+  border-radius: 1rem;
+  background: rgba(15, 23, 42, 0.92);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+}
+
+.panel h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.panel-header,
+.card-title-row,
+.status-label-row,
+.stat-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.save-header,
+.battle-header,
+.stats-header,
+.shop-header {
+  flex-wrap: wrap;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button,
+.file-button,
+.action-button,
+.choice-card {
+  border-radius: 0.75rem;
+  transition: 0.2s ease;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button,
+.file-button {
+  padding: 0.65rem 1rem;
+}
+
+.primary-button,
+.file-button {
+  display: inline-flex;
+  align-items: center;
+  background: #f8fafc;
+  color: #020617;
+  font-weight: 800;
+}
+
+.secondary-button,
+.action-button,
+.choice-card {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+.danger-button {
+  background: #450a0a;
+  color: #f8fafc;
+}
+
+.secondary-button:hover,
+.action-button:hover:not(:disabled),
+.choice-card:hover:not(:disabled) {
+  background: #334155;
+}
+
+.danger-button:hover {
+  background: #7f1d1d;
+}
+
+.dungeon-grid,
+.monster-grid,
+.character-grid,
+.two-column-grid,
+.action-grid,
+.shop-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.choice-card {
+  padding: 1rem;
+  border: 1px solid #334155;
+  text-align: left;
+}
+
+.choice-card.selected {
+  border-color: #f8fafc;
+  background: #f8fafc;
+  color: #020617;
+}
+
+.choice-title,
+.button-title {
+  font-weight: 800;
+}
+
+.choice-meta,
+.choice-description,
+.shop-card p,
+.stat-card p,
+.muted-text {
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+.choice-card.selected .choice-meta,
+.choice-card.selected .choice-description {
+  color: #334155;
+}
+
+.monster-emoji {
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
+}
+
+.character-card h2 {
+  margin-bottom: 0;
+  font-size: 1.5rem;
+}
+
+.card-title-row span,
+.badge {
+  border-radius: 999px;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 0.875rem;
+}
+
+.card-title-row span {
+  padding: 0.25rem 0.75rem;
+}
+
+.badge {
+  padding: 0.65rem 0.85rem;
+}
+
+.character-emoji {
+  margin: 2rem 0;
+  text-align: center;
+  font-size: 4.5rem;
+}
+
+.status-bar-block {
+  margin-bottom: 0.75rem;
+}
+
+.status-label-row {
+  margin-bottom: 0.25rem;
+  color: #cbd5e1;
+  font-size: 0.875rem;
+}
+
+.status-track {
+  height: 0.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #1e293b;
+}
+
+.status-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f8fafc, #93c5fd);
+  transition: width 0.25s ease;
+}
+
+.guard-text {
+  margin-top: 0.75rem;
+  color: #6ee7b7;
+}
+
+.action-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.action-button {
+  min-height: 6rem;
+  padding: 1rem;
+  text-align: left;
+}
+
+.action-button .button-title {
+  margin-bottom: 0.5rem;
+}
+
+.stat-card,
+.shop-card,
+.log-item {
+  border-radius: 0.85rem;
+  background: #1e293b;
+}
+
+.stat-card,
+.shop-card {
+  padding: 1rem;
+}
+
+.stat-card {
+  align-items: center;
+}
+
+.small-button {
+  white-space: nowrap;
+}
+
+.shop-card {
+  border: 1px solid #334155;
+}
+
+.full-width-button {
+  justify-content: center;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.battle-log {
+  align-self: start;
+}
+
+.log-item {
+  padding: 0.85rem;
+  color: #e2e8f0;
+  font-size: 0.92rem;
+}
+
+@media (min-width: 768px) {
+  .dungeon-grid,
+  .character-grid,
+  .shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .monster-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .action-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .two-column-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .layout-grid {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+
+  .dungeon-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .shop-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .battle-log {
+    position: sticky;
+    top: 1rem;
+  }
+}
